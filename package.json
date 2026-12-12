@@ -1,0 +1,22 @@
+{
+  "name": "tuyen-le",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pages": "npm run build && npm test && node --input-type=module -e \"import {cp} from 'node:fs/promises'; await cp('dist', 'docs', {recursive:true})\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.0.2"
+  }
+}

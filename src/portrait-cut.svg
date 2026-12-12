@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 787 1181" width="787" height="1181">
+  <!-- A CSS silhouette for the current portrait. The source photo is unmodified. -->
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="3.8"/></filter>
+    <radialGradient id="shade" cx=".5" cy=".483" r=".52">
+      <stop offset=".67" stop-color="white"/>
+      <stop offset=".8" stop-color="white" stop-opacity=".76"/>
+      <stop offset=".997" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><rect x="-91" y="0" width="969" height="1181" fill="url(#shade)"/></mask>
+  </defs>
+  <g mask="url(#fade)">
+    <path fill="white" filter="url(#soft)" d="M399 101Q464 87 506 121Q579 138 607 190Q646 253 649 316Q657 362 646 412L642 437Q664 454 653 510Q645 571 620 602Q614 618 598 623Q585 670 560 713L556 734Q580 764 624 823L787 898V1181H0V920L192 820Q225 768 258 730L257 714Q230 672 214 625Q187 630 174 556Q148 478 174 466L166 412C144 333 164 245 208 199Q241 126 325 116Q348 103 399 101Z"/>
+  </g>
+</svg>

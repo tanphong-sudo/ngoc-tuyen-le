@@ -1,0 +1,42 @@
+.visual{position:relative;border-radius:16px;overflow:hidden;background:#f2f7fe}
+.drawing{position:relative;aspect-ratio:560/340;transition:transform .5s cubic-bezier(.21,.78,.34,1)}
+.drawing img,.drawing svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.population .visual{background:#f1f7ff}
+.edge .visual{background:#eff8fa}
+.repairs .visual{background:#f4f6fd}
+.measurements .visual{background:#f0f6ff}
+.study:hover .drawing,.study:focus-within .drawing{transform:scale(1.025)}
+@media(max-width:740px){.drawing{max-width:470px;margin:auto}}
+.echo{opacity:0}
+.land-unit{opacity:.46}
+@keyframes point{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes spread{0%{opacity:.8;transform:scale(.42)}85%,100%{opacity:0;transform:scale(1.38)}}
+@keyframes survey{0%,100%{opacity:.22}50%{opacity:.85}}
+@media(prefers-reduced-motion:no-preference){
+ .running .marker{animation:point 4.2s ease-in-out infinite}
+ .running .echo{animation:spread 4.2s ease-out infinite}
+ .running .echo.follow{animation-delay:.65s}
+ .running .land-unit{animation:survey 4.2s ease-in-out infinite}
+}
+
+.waves.phase1{opacity:.72}.waves.phase2{opacity:.45}
+.anomaly{opacity:0}
+.hand{transform:rotate(42deg)}
+@keyframes broadcast{0%,100%{opacity:.18}30%{opacity:1}65%{opacity:.18}}
+@keyframes test-flow{to{stroke-dashoffset:-62}}
+@keyframes telemetry{0%{stroke-dashoffset:20}80%,100%{stroke-dashoffset:-64}}
+@keyframes trace{0%,100%{transform:translate(0,0)}28%,48%{transform:translate(-40px,-12px)}76%{transform:translate(-12px,10px)}}
+@keyframes compare{0%,10%,100%{transform:rotate(-52deg)}43%,59%{transform:rotate(100deg)}75%{transform:rotate(23deg)}}
+@keyframes testing{0%,100%{opacity:.98}43%,60%{opacity:.16}}
+@media(prefers-reduced-motion:no-preference){
+ .running .waves{animation:broadcast 3.4s ease-in-out infinite}
+ .running .waves.phase1{animation-delay:-3.08s}
+ .running .waves.phase2{animation-delay:-2.76s}
+ .running .anomaly{transform-origin:47px 10px;animation:spread 3.4s 1.8s ease-out infinite}
+ .running .transmit{animation:telemetry 3.4s .45s ease-in-out infinite}
+ .running .loupe{animation:trace 7.5s cubic-bezier(.46,.05,.26,1) infinite}
+ .running .hand{animation:compare 7s cubic-bezier(.53,.08,.27,1) infinite}
+ .running .test-a,.running .test-b{animation:testing 7s ease-in-out infinite}
+ .running .test-b{animation-delay:-3.5s}
+ .running .board-trace{animation:test-flow 3.5s linear infinite}
+}
